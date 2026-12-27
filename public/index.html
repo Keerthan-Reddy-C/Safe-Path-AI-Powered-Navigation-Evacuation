@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAFE PATH</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="portable.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="sp-root">
+  <header class="sp-header">
+    <div><div class="sp-title">SAFE<span class="g">PATH</span></div><div class="sp-sub">AI-BASED NAVIGATION &amp; EVACUATION</div></div>
+    <div class="sp-stats">
+      <div class="sp-stat"><div class="l">TIME LEFT</div><div class="v" id="time"></div></div>
+      <div class="sp-stat"><div class="l">PATH LENGTH</div><div class="v" id="length"></div></div>
+      <div class="sp-stat"><div class="l">BLOCKED</div><div class="v" id="blocked"></div></div>
+    </div>
+  </header>
+  <main class="sp-main">
+    <aside class="sp-col">
+      <section class="sp-card"><h3><span class="i">◎</span>OBJECTIVE</h3><div class="sp-t">Reach the green safe zone before the timer runs out.</div><div class="sp-m">Avoid walls and rubble.</div></section>
+      <section class="sp-card"><h3><span class="i">⌨</span>CONTROLS</h3><div class="sp-t">Arrow keys / WASD</div><div class="sp-m">Hold a direction to move smoothly</div><div class="sp-m" style="color:#ffd447">Yellow barrier = 3-second freeze</div><div class="sp-t">P　Show / hide AI path</div><div class="sp-t">R　Restart level</div><div class="sp-t">Esc　End game</div></section>
+      <section class="sp-card"><h3><span class="i">▦</span>LEGEND</h3>
+        <div class="sp-legend-list" id="legend"></div>
+      </section>
+      <section class="sp-card"><h3><span class="i">✦</span>AI METHOD</h3><div class="sp-big">A* Search</div><div class="sp-cy">f(n) = g(n) + h(n)</div><div class="sp-m">h(n): Manhattan distance</div><div class="sp-m">Finds a shortest valid route.</div></section>
+    </aside>
+    <div class="sp-board-col">
+      <div class="sp-frame"><div class="sp-grid" id="board" role="img" aria-label="Game board"></div>
+        <div class="sp-overlay" id="overlay" hidden><h2 id="result"></h2><button class="sp-btn" id="again">PLAY AGAIN</button></div>
+      </div>
+    </div>
+    <aside class="sp-col">
+      <section class="sp-card"><h3><span class="i">▥</span>GAME STATUS</h3><div class="sp-m">Status</div><div class="sp-big" id="status" aria-live="polite"></div><div id="moves"></div><div id="attempts" class="sp-t"></div><div id="route" class="sp-t"></div><div id="penalty" class="sp-t" style="color:#ffd447"></div></section>
+      <section class="sp-card"><h3><span class="i">⌁</span>A* PATHFINDING</h3><div class="sp-t">The AI recalculates a route after every move.</div><div class="sp-tiny">Cost = travelled + estimate</div><div class="sp-tiny">Manhattan heuristic</div></section>
+      <section class="sp-card"><h3><span class="i">↻</span>ACTIONS</h3>
+        <div class="sp-action-buttons">
+          <button class="sp-btn" id="toggle">P　Toggle AI Path</button>
+          <button class="sp-btn sp-restart" id="restart">↻　Restart Game</button>
+          <button class="sp-btn ghost" id="end">Esc　End game</button>
+        </div>
+        <div class="sp-pad">
+          <button class="sp-btn up" data-move="up" aria-label="Move up">↑</button>
+          <button class="sp-btn lf" data-move="left" aria-label="Move left">←</button>
+          <button class="sp-btn dn" data-move="down" aria-label="Move down">↓</button>
+          <button class="sp-btn rt" data-move="right" aria-label="Move right">→</button>
+        </div>
+        <div class="sp-m">Reach the exit to win.</div><div class="sp-m">Press R for a new map.</div>
+      </section>
+    </aside>
+  </main>
+</div>
+</body>
+</html>
